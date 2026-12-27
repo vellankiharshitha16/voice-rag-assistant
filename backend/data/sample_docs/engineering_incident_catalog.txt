@@ -1,0 +1,61 @@
+Acme Cloud Engineering Incident & Configuration Catalog
+
+INC-101: Authentication Token Clock Skew
+Symptom: JWT validation fails intermittently with code AUTH-101 across EU-West nodes.
+Cause: NTP drift exceeding 45 seconds between auth-proxy and api-gateway containers.
+Resolution: Restart chronyd on affected hosts and set JWT_LEEWAY_SECONDS=60.
+
+INC-102: OAuth Callback State Mismatch
+Symptom: Browser login loops back to /login with error AUTH-102.
+Cause: Sticky sessions disabled on the load balancer while using in-memory OAuth state.
+Resolution: Enable Redis session store via REDIS_SESSION_URL or enable sticky cookies.
+
+INC-103: SAML Assertion Signature Failure
+Symptom: Enterprise SSO fails with error AUTH-103 after IdP certificate renewal.
+Cause: Stale X.509 public certificate cached in sso-metadata.xml.
+Resolution: Run saml-sync --refresh-idp and verify thumbprint SHA256-99A1.
+
+INC-104: Whisper VAD Silence Truncation
+Symptom: Faster-whisper drops the first word of short voice queries (code AUDIO-104).
+Cause: Silero VAD min_silence_duration_ms set too aggressively at 100ms.
+Resolution: Increase VAD_MIN_SILENCE_MS to 350 and set speech_pad_ms=200.
+
+INC-105: WebM Opus Decode Failure
+Symptom: Browser MediaRecorder uploads fail with HTTP 415 (code AUDIO-105).
+Cause: Missing ffmpeg binary in the container PATH when decoding audio/webm;codecs=opus.
+Resolution: Install ffmpeg 6.x in the runtime image and verify with ffmpeg -version.
+
+INC-106: Edge TTS Rate Throttling
+Symptom: Speech synthesis stalls after 120 sentences per minute (code AUDIO-106).
+Cause: Unthrottled concurrent requests to the Microsoft Edge TTS WebSocket endpoint.
+Resolution: Switch TTS_PROVIDER=piper for offline bursts or limit TTS concurrency to 4.
+
+INC-107: Piper ONNX Voice Missing
+Symptom: Offline TTS raises FileNotFoundError (code AUDIO-107).
+Cause: PIPER_MODEL_PATH points to an unmounted volume on worker startup.
+Resolution: Mount en_US-lessac-medium.onnx and its .json config into /models/piper.
+
+INC-108: BGE Embedding Dimension Mismatch
+Symptom: ChromaDB throws InvalidDimensionException (code RAG-108).
+Cause: Collection was indexed with BAAI/bge-small-en-v1.5 (384 dims) then queried with multilingual-e5-small or text-embedding-3-small (1536 dims).
+Resolution: Rebuild the vector collection after changing EMBED_MODEL.
+
+INC-109: Cross-Encoder Cold Start Timeout
+Symptom: First /ask request after deploy takes 9.5 seconds (code RAG-109).
+Cause: Lazy loading cross-encoder/ms-marco-MiniLM-L-6-v2 on the first user request instead of lifespan warmup.
+Resolution: Set SKIP_MODEL_WARMUP=false so models load once at FastAPI startup.
+
+INC-110: ChromaDB HNSW Memory Spike
+Symptom: Ingestion worker OOMs at 512 MB RAM (code RAG-110).
+Cause: Embedding batch size set to 512 on large PDFs with 200+ pages.
+Resolution: Lower EMBED_BATCH_SIZE=16 and cap MAX_UPLOAD_MB=20.
+
+INC-111: BM25 Index Desync After Delete
+Symptom: Deleted PDF passages still appear in hybrid search (code RAG-111).
+Cause: Vector deletion ran without pruning records from bm25_corpus.json.
+Resolution: Call DocumentIndexer.delete_document(doc_id) which deletes from both stores atomically.
+
+INC-112: WebSocket Barge-In Ghost Audio
+Symptom: Cancelled TTS audio continues playing on the client after {type: "stop"} (code WS-112).
+Cause: Frontend audio queue did not flush pending decoded AudioBufferSourceNodes on stop.
+Resolution: Clear the AudioQueue buffer and increment generation_id on every stop event.

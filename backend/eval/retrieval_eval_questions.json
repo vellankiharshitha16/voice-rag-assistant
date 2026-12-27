@@ -1,0 +1,152 @@
+[
+  {
+    "question": "How do I fix ERR-4012 on the ingress gateway?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substring": "ERR-4012"
+  },
+  {
+    "question": "What causes ERR-5089 and what batch size fixes it?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substring": "ERR-5089"
+  },
+  {
+    "question": "Which ONNX model file is required for ERR-6104?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substring": "en_US-lessac-medium.onnx"
+  },
+  {
+    "question": "What is the WebSocket idle timeout and audio frame limit on /ws/chat?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substring": "300 seconds"
+  },
+  {
+    "question": "What sliding window rate limit applies to public REST endpoints?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substring": "60 requests per minute"
+  },
+  {
+    "question": "What are the core collaboration hours at Acme Cloud?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substring": "10:00 AM to 3:00 PM"
+  },
+  {
+    "question": "How much is the new engineer hardware stipend?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substring": "$1,500"
+  },
+  {
+    "question": "How many days per week can employees work remotely?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substring": "4 days per week"
+  },
+  {
+    "question": "How many calendar days of international remote work are allowed per year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substring": "30 calendar days"
+  },
+  {
+    "question": "What is the maximum PTO carryover cap into the next calendar year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substring": "5 days"
+  },
+  {
+    "question": "How many weeks of paid parental leave does Acme Cloud provide?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substring": "16 weeks"
+  },
+  {
+    "question": "What is the monthly reimbursement cap for home internet?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 4,
+    "expected_substring": "$75 per month"
+  },
+  {
+    "question": "Within how many days must receipts over $25 be submitted?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 4,
+    "expected_substring": "30 days"
+  },
+  {
+    "question": "What email receives suspected security incident reports within 1 hour?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 5,
+    "expected_substring": "security@acmecloud.example"
+  },
+  {
+    "question": "What screen lock timeout is enforced on production laptops?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 5,
+    "expected_substring": "15-minute"
+  },
+  {
+    "question": "What token chunk size and overlap does the recursive splitter target?",
+    "expected_file": "voice_rag_overview.txt",
+    "expected_page": 1,
+    "expected_substring": "600 tokens"
+  },
+  {
+    "question": "Which STT engine and quantization are used for transcription?",
+    "expected_file": "voice_rag_overview.txt",
+    "expected_page": 1,
+    "expected_substring": "faster-whisper"
+  },
+  {
+    "question": "What is the target latency for first audio playback?",
+    "expected_file": "voice_rag_overview.txt",
+    "expected_page": 1,
+    "expected_substring": "3 seconds"
+  },
+  {
+    "question": "What causes AUTH-101 and which setting fixes the JWT leeway?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "JWT_LEEWAY_SECONDS=60"
+  },
+  {
+    "question": "How do you fix AUTH-103 thumbprint SHA256-99A1?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "saml-sync --refresh-idp"
+  },
+  {
+    "question": "What VAD setting resolves AUDIO-104 silence truncation?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "VAD_MIN_SILENCE_MS"
+  },
+  {
+    "question": "Why does AUDIO-105 fail with HTTP 415 on WebM Opus?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "ffmpeg"
+  },
+  {
+    "question": "What causes RAG-108 InvalidDimensionException in ChromaDB?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "InvalidDimensionException"
+  },
+  {
+    "question": "How do you prevent RAG-110 OOM spikes at 512 MB RAM?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "EMBED_BATCH_SIZE=16"
+  },
+  {
+    "question": "How is WS-112 ghost audio fixed on barge-in stop?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substring": "generation_id"
+  }
+]

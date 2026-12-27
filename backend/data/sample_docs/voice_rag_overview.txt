@@ -1,0 +1,19 @@
+Voice-Enabled RAG Assistant Architecture Overview
+
+1. Ingestion Pipeline
+The ingestion service accepts PDF, DOCX, and TXT files up to 20 MB.
+PDF files are parsed per page using PyMuPDF so each chunk retains its exact 1-indexed page number.
+DOCX files are parsed with python-docx across paragraphs and tables.
+Chunks are created with a recursive token-aware splitter targeting 600 tokens with an 80-token overlap.
+Every chunk stores metadata containing doc_id, file_name, page, and chunk_index.
+
+2. Retrieval and Grounding
+Document chunks are embedded in batches using BAAI/bge-small-en-v1.5 and persisted in ChromaDB with cosine distance.
+A parallel BM25 keyword index is persisted as JSON for hybrid retrieval.
+When a user asks a question, passages below the similarity threshold of 0.35 are rejected so the assistant politely refuses out-of-scope queries.
+Every factual statement in the generated answer must include a citation in the format [file_name, p.PAGE].
+
+3. Speech Pipeline
+Speech-to-text uses faster-whisper with the base model, int8 quantization, and Voice Activity Detection enabled.
+Text-to-speech supports edge-tts and gTTS by default, plus optional offline Piper synthesis.
+Streaming voice conversations target first audio playback within 3 seconds of the user finishing their question.

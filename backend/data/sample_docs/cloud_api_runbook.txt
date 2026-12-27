@@ -1,0 +1,17 @@
+Acme Cloud Internal API Runbook & Troubleshooting Guide
+
+Section 1: Error Codes and Incident Mitigation
+Error ERR-4012 indicates an expired mTLS client certificate on the edge ingress gateway. Rotate the certificate via vault-cli rotate --service ingress-edge within 10 minutes.
+Error ERR-5089 indicates ChromaDB WAL write contention when concurrent batch size exceeds 128 chunks. Reduce EMBED_BATCH_SIZE to 32 and restart the worker pod.
+Error ERR-6104 occurs when Piper TTS cannot find the ONNX voice binary at PIPER_MODEL_PATH. Verify that en_US-lessac-medium.onnx is mounted under /app/models/piper.
+
+Section 2: Rate Limits and Quotas
+Public REST endpoints allow 60 requests per minute per client IP using a sliding window limiter.
+WebSocket connections at /ws/chat enforce a maximum audio frame size of 5 MB per turn and idle timeout of 300 seconds.
+Batch ingestion jobs cap PDF uploads at 20 MB and DOCX uploads at 20 MB.
+
+Section 3: Deployment Ports and Environment Flags
+The FastAPI backend listens on port 8000, the React Vite frontend runs on port 5173 in development and port 80 in Docker, and Ollama defaults to port 11434.
+Set ENABLE_BM25=true and ENABLE_RERANK=true for hybrid Reciprocal Rank Fusion with cross-encoder re-ranking.
+Set ENABLE_REWRITE=true to enable standalone query rewriting over the last 6 conversation turns.
+Set SIM_THRESHOLD=0.55 and RERANK_THRESHOLD=0.20 to reject out-of-scope questions before calling the LLM.

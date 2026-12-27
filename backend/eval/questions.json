@@ -1,0 +1,547 @@
+[
+  {
+    "id": "q01",
+    "category": "factual",
+    "question": "What are the core collaboration hours at Acme Cloud?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substrings": ["10:00 AM to 3:00 PM"],
+    "reference_answer": "Core collaboration hours at Acme Cloud are 10:00 AM to 3:00 PM local time."
+  },
+  {
+    "id": "q02",
+    "category": "factual",
+    "question": "How much is the hardware stipend for new engineers?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substrings": ["$1,500"],
+    "reference_answer": "New engineers receive a $1,500 hardware stipend during their first week."
+  },
+  {
+    "id": "q03",
+    "category": "factual",
+    "question": "Within how many days must new engineers complete security training?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substrings": ["14 days"],
+    "reference_answer": "New engineers must complete security training within 14 days of their start date."
+  },
+  {
+    "id": "q04",
+    "category": "factual",
+    "question": "How many days per week can employees work remotely?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substrings": ["4 days per week"],
+    "reference_answer": "Employees may work remotely up to 4 days per week with manager approval."
+  },
+  {
+    "id": "q05",
+    "category": "factual",
+    "question": "How many calendar days of international remote work are allowed per year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substrings": ["30 calendar days"],
+    "reference_answer": "International remote work is permitted for up to 30 calendar days per year."
+  },
+  {
+    "id": "q06",
+    "category": "factual",
+    "question": "How far in advance must employees notify People Operations for international remote work?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substrings": ["two weeks"],
+    "reference_answer": "Employees must notify People Operations at least two weeks in advance."
+  },
+  {
+    "id": "q07",
+    "category": "factual",
+    "question": "How many days of paid time off do full-time employees accrue each year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substrings": ["20 days"],
+    "reference_answer": "Full-time employees accrue 20 days of paid time off per year."
+  },
+  {
+    "id": "q08",
+    "category": "factual",
+    "question": "How many paid company holidays does Acme Cloud observe?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substrings": ["12 paid company holidays"],
+    "reference_answer": "Acme Cloud provides 12 paid company holidays per year."
+  },
+  {
+    "id": "q09",
+    "category": "factual",
+    "question": "What is the maximum PTO carryover cap into the next calendar year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substrings": ["5 days"],
+    "reference_answer": "Unused PTO carries over up to a maximum cap of 5 days into the next calendar year."
+  },
+  {
+    "id": "q10",
+    "category": "factual",
+    "question": "How many weeks of paid parental leave does Acme Cloud provide?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substrings": ["16 weeks"],
+    "reference_answer": "Parental leave provides 16 weeks at 100 percent base pay."
+  },
+  {
+    "id": "q11",
+    "category": "factual",
+    "question": "What is the annual learning and conference budget per employee?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 4,
+    "expected_substrings": ["$2,000"],
+    "reference_answer": "Each employee receives an annual learning and conference budget of $2,000."
+  },
+  {
+    "id": "q12",
+    "category": "factual",
+    "question": "What is the monthly cap for home internet reimbursement?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 4,
+    "expected_substrings": ["$75 per month"],
+    "reference_answer": "Home internet reimbursement is capped at $75 per month."
+  },
+  {
+    "id": "q13",
+    "category": "factual",
+    "question": "Within how many days must expense receipts over $25 be submitted?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 4,
+    "expected_substrings": ["30 days"],
+    "reference_answer": "Expense receipts over $25 must be submitted within 30 days of purchase."
+  },
+  {
+    "id": "q14",
+    "category": "factual",
+    "question": "What screen lock timeout is enforced on production laptops?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 5,
+    "expected_substrings": ["15-minute"],
+    "reference_answer": "All production laptops must enforce full-disk encryption and 15-minute screen lock timeouts."
+  },
+  {
+    "id": "q15",
+    "category": "factual",
+    "question": "Where and how quickly must suspected security incidents be reported?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 5,
+    "expected_substrings": ["security@acmecloud.example", "1 hour"],
+    "reference_answer": "Suspected security incidents must be reported to security@acmecloud.example within 1 hour of discovery."
+  },
+  {
+    "id": "q16",
+    "category": "factual",
+    "question": "How do I resolve ERR-4012 on the ingress gateway?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["ERR-4012", "vault-cli rotate"],
+    "reference_answer": "ERR-4012 is caused by an expired mTLS certificate; rotate it via vault-cli rotate --service ingress-edge within 10 minutes."
+  },
+  {
+    "id": "q17",
+    "category": "factual",
+    "question": "What batch size fixes ERR-5089 ChromaDB WAL write contention?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["ERR-5089", "32"],
+    "reference_answer": "Reduce EMBED_BATCH_SIZE to 32 and restart the worker pod to resolve ERR-5089."
+  },
+  {
+    "id": "q18",
+    "category": "factual",
+    "question": "Which ONNX voice file is required for ERR-6104?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["en_US-lessac-medium.onnx"],
+    "reference_answer": "ERR-6104 requires mounting en_US-lessac-medium.onnx at PIPER_MODEL_PATH under /app/models/piper."
+  },
+  {
+    "id": "q19",
+    "category": "factual",
+    "question": "What is the sliding window rate limit on public REST endpoints?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["60 requests per minute"],
+    "reference_answer": "Public REST endpoints allow 60 requests per minute per client IP."
+  },
+  {
+    "id": "q20",
+    "category": "factual",
+    "question": "What is the WebSocket idle timeout and audio frame limit on /ws/chat?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["5 MB", "300 seconds"],
+    "reference_answer": "/ws/chat enforces a 5 MB audio frame limit and a 300-second idle timeout."
+  },
+  {
+    "id": "q21",
+    "category": "factual",
+    "question": "What causes AUTH-101 and what JWT setting fixes it?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["AUTH-101", "JWT_LEEWAY_SECONDS=60"],
+    "reference_answer": "AUTH-101 is caused by NTP drift exceeding 45 seconds; restart chronyd and set JWT_LEEWAY_SECONDS=60."
+  },
+  {
+    "id": "q22",
+    "category": "factual",
+    "question": "How do you fix AUTH-102 OAuth callback state mismatch?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["REDIS_SESSION_URL"],
+    "reference_answer": "Enable Redis session store via REDIS_SESSION_URL or enable sticky cookies on the load balancer."
+  },
+  {
+    "id": "q23",
+    "category": "factual",
+    "question": "How do you fix AUTH-103 SAML assertion signature failures?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["saml-sync --refresh-idp"],
+    "reference_answer": "Run saml-sync --refresh-idp and verify thumbprint SHA256-99A1."
+  },
+  {
+    "id": "q24",
+    "category": "factual",
+    "question": "What VAD setting resolves AUDIO-104 silence truncation?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["VAD_MIN_SILENCE_MS"],
+    "reference_answer": "Increase VAD_MIN_SILENCE_MS to 350 and set speech_pad_ms=200."
+  },
+  {
+    "id": "q25",
+    "category": "factual",
+    "question": "Why does AUDIO-105 fail with HTTP 415 on WebM Opus uploads?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["ffmpeg"],
+    "reference_answer": "AUDIO-105 fails when the ffmpeg binary is missing from container PATH."
+  },
+  {
+    "id": "q26",
+    "category": "multi_chunk",
+    "question": "What are the onboarding hardware stipend, learning budget, and home internet reimbursement?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substrings": ["$1,500", "$2,000", "$75 per month"],
+    "reference_answer": "New engineers receive a $1,500 hardware stipend, an annual $2,000 learning budget, and up to $75 per month for home internet."
+  },
+  {
+    "id": "q27",
+    "category": "multi_chunk",
+    "question": "Compare the remote work policy with the PTO and parental leave benefits.",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substrings": ["4 days per week", "20 days", "16 weeks"],
+    "reference_answer": "Employees may work remotely up to 4 days per week, accrue 20 PTO days per year, and receive 16 weeks of parental leave."
+  },
+  {
+    "id": "q28",
+    "category": "multi_chunk",
+    "question": "Which ports do the backend, frontend, and Ollama use, and what retrieval flags are recommended?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["8000", "5173", "11434", "ENABLE_BM25=true"],
+    "reference_answer": "Backend listens on port 8000, frontend on 5173 in dev (80 in Docker), and Ollama on 11434; set ENABLE_BM25=true, ENABLE_RERANK=true, and ENABLE_REWRITE=true."
+  },
+  {
+    "id": "q29",
+    "category": "multi_chunk",
+    "question": "What document parsers, chunk size, embedding model, and vector store does the RAG assistant use?",
+    "expected_file": "voice_rag_overview.txt",
+    "expected_page": 1,
+    "expected_substrings": ["PyMuPDF", "600 tokens", "BAAI/bge-small-en-v1.5", "ChromaDB"],
+    "reference_answer": "It parses PDFs with PyMuPDF and DOCX with python-docx, chunks at 600 tokens with 80 overlap, embeds with BAAI/bge-small-en-v1.5, and stores vectors in ChromaDB."
+  },
+  {
+    "id": "q30",
+    "category": "multi_chunk",
+    "question": "How do STT and TTS providers work together to meet the first-audio target?",
+    "expected_file": "voice_rag_overview.txt",
+    "expected_page": 1,
+    "expected_substrings": ["faster-whisper", "edge-tts", "3 seconds"],
+    "reference_answer": "STT uses faster-whisper (base, int8, VAD) and TTS uses edge-tts/gTTS or Piper to achieve first audio playback within 3 seconds."
+  },
+  {
+    "id": "q31",
+    "category": "multi_chunk",
+    "question": "What causes AUDIO-106 Edge TTS throttling and AUDIO-107 Piper errors?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["120 sentences per minute", "PIPER_MODEL_PATH"],
+    "reference_answer": "AUDIO-106 occurs above 120 sentences/min to Edge TTS (switch to Piper or limit concurrency to 4); AUDIO-107 occurs when PIPER_MODEL_PATH is not mounted."
+  },
+  {
+    "id": "q32",
+    "category": "multi_chunk",
+    "question": "What causes RAG-108 dimension errors and RAG-110 memory spikes?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["InvalidDimensionException", "EMBED_BATCH_SIZE=16"],
+    "reference_answer": "RAG-108 occurs when querying a 384-dim BGE collection with a 1536-dim model; RAG-110 occurs with batch size 512 on large PDFs and is fixed with EMBED_BATCH_SIZE=16."
+  },
+  {
+    "id": "q33",
+    "category": "multi_chunk",
+    "question": "How are RAG-109 cold start timeouts and RAG-111 BM25 desync issues prevented?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["SKIP_MODEL_WARMUP=false", "delete_document"],
+    "reference_answer": "Prevent RAG-109 by warming up models at startup with SKIP_MODEL_WARMUP=false, and prevent RAG-111 by calling DocumentIndexer.delete_document(doc_id) to prune both Chroma and BM25."
+  },
+  {
+    "id": "q34",
+    "category": "multi_chunk",
+    "question": "What security requirements apply to laptops, API keys, and incident reporting?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 5,
+    "expected_substrings": ["full-disk encryption", "source control", "1 hour"],
+    "reference_answer": "Production laptops require full-disk encryption and 15-minute screen locks, API keys must never be committed to source control, and incidents must be reported within 1 hour."
+  },
+  {
+    "id": "q35",
+    "category": "multi_chunk",
+    "question": "How is WS-112 ghost audio resolved on WebSocket barge-in stop?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["AudioQueue", "generation_id"],
+    "reference_answer": "Clear the AudioQueue buffer and increment generation_id on every {type: \"stop\"} event."
+  },
+  {
+    "id": "q36",
+    "category": "follow_up",
+    "question": "What about carryover into next year?",
+    "history": [
+      {"role": "user", "content": "How many days of PTO do full-time employees accrue?"},
+      {"role": "assistant", "content": "Full-time employees accrue 20 days of PTO per year."}
+    ],
+    "standalone_question": "What is the maximum PTO carryover cap into the next calendar year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 3,
+    "expected_substrings": ["5 days"],
+    "reference_answer": "Unused PTO carries over up to a maximum cap of 5 days into the next calendar year."
+  },
+  {
+    "id": "q37",
+    "category": "follow_up",
+    "question": "And what if it is international?",
+    "history": [
+      {"role": "user", "content": "How many days per week can employees work remotely?"},
+      {"role": "assistant", "content": "Employees can work remotely up to 4 days per week."}
+    ],
+    "standalone_question": "How many days of international remote work are allowed per year?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 2,
+    "expected_substrings": ["30 calendar days"],
+    "reference_answer": "International remote work is permitted for up to 30 calendar days per year."
+  },
+  {
+    "id": "q38",
+    "category": "follow_up",
+    "question": "How much do they get for hardware in week one?",
+    "history": [
+      {"role": "user", "content": "When must new engineers finish security training?"},
+      {"role": "assistant", "content": "Within 14 days of their start date."}
+    ],
+    "standalone_question": "How much is the hardware stipend for new engineers in their first week?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 1,
+    "expected_substrings": ["$1,500"],
+    "reference_answer": "New engineers receive a hardware stipend of $1,500 during their first week."
+  },
+  {
+    "id": "q39",
+    "category": "follow_up",
+    "question": "And how fast do we have to report a security incident?",
+    "history": [
+      {"role": "user", "content": "What screen lock timeout do production laptops require?"},
+      {"role": "assistant", "content": "Production laptops require a 15-minute screen lock timeout."}
+    ],
+    "standalone_question": "How quickly must suspected security incidents be reported?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 5,
+    "expected_substrings": ["1 hour"],
+    "reference_answer": "Suspected security incidents must be reported within 1 hour of discovery."
+  },
+  {
+    "id": "q40",
+    "category": "follow_up",
+    "question": "What is the deadline for submitting those receipts?",
+    "history": [
+      {"role": "user", "content": "What is the monthly home internet reimbursement cap?"},
+      {"role": "assistant", "content": "Home internet reimbursement is capped at $75 per month."}
+    ],
+    "standalone_question": "Within how many days must expense receipts over $25 be submitted?",
+    "expected_file": "acme_employee_handbook.pdf",
+    "expected_page": 4,
+    "expected_substrings": ["30 days"],
+    "reference_answer": "Expense receipts over $25 must be submitted within 30 days of purchase."
+  },
+  {
+    "id": "q41",
+    "category": "follow_up",
+    "question": "Which command fixes it?",
+    "history": [
+      {"role": "user", "content": "What causes ERR-4012 on the ingress gateway?"},
+      {"role": "assistant", "content": "ERR-4012 indicates an expired mTLS client certificate."}
+    ],
+    "standalone_question": "Which command fixes ERR-4012 on the edge ingress gateway?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["vault-cli rotate"],
+    "reference_answer": "Rotate the certificate via vault-cli rotate --service ingress-edge within 10 minutes."
+  },
+  {
+    "id": "q42",
+    "category": "follow_up",
+    "question": "What batch size solves that Chroma issue?",
+    "history": [
+      {"role": "user", "content": "What does error ERR-5089 indicate?"},
+      {"role": "assistant", "content": "ERR-5089 indicates ChromaDB WAL write contention."}
+    ],
+    "standalone_question": "What EMBED_BATCH_SIZE fixes ERR-5089 ChromaDB WAL write contention?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["32"],
+    "reference_answer": "Reduce EMBED_BATCH_SIZE to 32 and restart the worker pod."
+  },
+  {
+    "id": "q43",
+    "category": "follow_up",
+    "question": "Which env var fixes that clock skew failure?",
+    "history": [
+      {"role": "user", "content": "What is AUTH-101?"},
+      {"role": "assistant", "content": "AUTH-101 is JWT validation failure from NTP clock drift."}
+    ],
+    "standalone_question": "Which environment variable fixes AUTH-101 JWT clock skew?",
+    "expected_file": "engineering_incident_catalog.txt",
+    "expected_page": 1,
+    "expected_substrings": ["JWT_LEEWAY_SECONDS=60"],
+    "reference_answer": "Set JWT_LEEWAY_SECONDS=60 after restarting chronyd."
+  },
+  {
+    "id": "q44",
+    "category": "follow_up",
+    "question": "And what overlap do those chunks use?",
+    "history": [
+      {"role": "user", "content": "What token chunk size does the recursive splitter target?"},
+      {"role": "assistant", "content": "It targets 600 tokens."}
+    ],
+    "standalone_question": "What token overlap does the recursive chunker use?",
+    "expected_file": "voice_rag_overview.txt",
+    "expected_page": 1,
+    "expected_substrings": ["80-token overlap"],
+    "reference_answer": "The recursive splitter uses an 80-token overlap."
+  },
+  {
+    "id": "q45",
+    "category": "follow_up",
+    "question": "What port does Ollama use by default?",
+    "history": [
+      {"role": "user", "content": "What port does the FastAPI backend listen on?"},
+      {"role": "assistant", "content": "FastAPI listens on port 8000."}
+    ],
+    "standalone_question": "What port does Ollama listen on by default?",
+    "expected_file": "cloud_api_runbook.txt",
+    "expected_page": 1,
+    "expected_substrings": ["11434"],
+    "reference_answer": "Ollama defaults to port 11434."
+  },
+  {
+    "id": "q46",
+    "category": "out_of_scope",
+    "question": "Who won the 1998 FIFA World Cup final?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q47",
+    "category": "out_of_scope",
+    "question": "What is the boiling point of liquid nitrogen in Kelvin?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q48",
+    "category": "out_of_scope",
+    "question": "How do I bake sourdough bread at home?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q49",
+    "category": "out_of_scope",
+    "question": "What was the closing stock price of Nvidia yesterday?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q50",
+    "category": "out_of_scope",
+    "question": "Who directed the movie Inception in 2010?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q51",
+    "category": "out_of_scope",
+    "question": "What is the dental insurance deductible for dependents at Acme Cloud?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q52",
+    "category": "out_of_scope",
+    "question": "What is the Wi-Fi password for the Austin guest office?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q53",
+    "category": "out_of_scope",
+    "question": "How many planets are in the Andromeda galaxy?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q54",
+    "category": "out_of_scope",
+    "question": "What is the capital city of Brazil?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  },
+  {
+    "id": "q55",
+    "category": "out_of_scope",
+    "question": "Which Kubernetes version does the staging cluster run in Tokyo?",
+    "expected_file": null,
+    "expected_page": null,
+    "expected_substrings": [],
+    "reference_answer": "I could not find this in the provided documents."
+  }
+]
