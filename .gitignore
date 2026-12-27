@@ -1,0 +1,50 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.coverage
+htmlcov/
+
+# Environment
+.env
+.env.*
+!.env.example
+!backend/.env.example
+!frontend/.env.example
+
+# Data & runtime storage (keep backend/data/sample_docs/)
+data/*
+backend/data/*
+!backend/data/sample_docs/
+!backend/data/sample_docs/**
+*.db
+*.sqlite
+*.sqlite3
+*.db-shm
+*.db-wal
+
+# Downloaded model weights & caches
+models/
+backend/models/
+.cache/
+backend/.cache/
+huggingface/
+
+# Node / Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+*.tsbuildinfo
+frontend/public/backgrounds/raw/
+
+# OS & Editors
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
