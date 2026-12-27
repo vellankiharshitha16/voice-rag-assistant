@@ -1,12 +1,58 @@
-"""Cross-encoder re-ranking interface and SentenceTransformers implementation."""
+"""Passage re-ranking interfaces with zero-PyTorch API/lightweight factory."""
 
 import math
+import re
 from abc import ABC, abstractmethod
 from dataclasses import replace
 from typing import TYPE_CHECKING, Any
 
 if TYPE_CHECKING:
+    from app.config import Settings
     from app.retrieval.hybrid import RetrievedChunk
+
+_WORD_RE = re.compile(r"[a-z0-9]+")
+_STOPWORDS = frozenset(
+    {
+        "the",
+        "and",
+        "for",
+        "with",
+        "what",
+        "who",
+        "how",
+        "when",
+        "where",
+        "why",
+        "which",
+        "are",
+        "was",
+        "were",
+        "does",
+        "did",
+        "can",
+        "could",
+        "per",
+        "into",
+        "this",
+        "that",
+        "from",
+        "have",
+        "has",
+        "must",
+        "many",
+        "much",
+        "you",
+        "your",
+        "our",
+    }
+)
+
+
+def _content_terms(text: str) -> set[str]:
+    tokens = {
+        tok for tok in _WORD_RE.findall(text.lower()) if len(tok) >= 3 and tok not in _STOPWORDS
+    }
+    return tokens or set(_WORD_RE.findall(text.lower()))
 
 
 def _sigmoid(logit: float) -> float:
@@ -35,8 +81,31 @@ class Reranker(ABC):
         return None
 
 
+class LexicalReranker(Reranker):
+    """Zero-dependency lightweight lexical + prior-fusion re-ranker for low-RAM hosts."""
+
+    def rerank(
+        self,
+        query: str,
+        chunks: list["RetrievedChunk"],
+        top_k: int,
+    ) -> list["RetrievedChunk"]:
+        if not chunks or top_k <= 0:
+            return []
+        q_terms = _content_terms(query)
+        scored: list[RetrievedChunk] = []
+        for rank, chunk in enumerate(chunks):
+            c_terms = _content_terms(chunk.text)
+            overlap = len(q_terms & c_terms) / max(1, len(q_terms)) if q_terms else 0.0
+            prior = 1.0 / (rank + 1)
+            combined = overlap * (0.7 + 0.3 * prior)
+            scored.append(replace(chunk, score=combined, rerank_score=combined))
+        scored.sort(key=lambda item: item.score, reverse=True)
+        return scored[:top_k]
+
+
 class CrossEncoderReranker(Reranker):
-    """Local cross-encoder re-ranker using sentence-transformers CrossEncoder."""
+    """Optional local cross-encoder re-ranker (dev/eval only, requires PyTorch)."""
 
     def __init__(self, model_name: str = "cross-encoder/ms-marco-MiniLM-L-6-v2") -> None:
         self.model_name = model_name
@@ -82,3 +151,12 @@ class CrossEncoderReranker(Reranker):
             )
         scored.sort(key=lambda item: item.score, reverse=True)
         return scored[:top_k]
+
+
+def create_reranker(settings: "Settings") -> Reranker | None:
+    """Return a Reranker when ENABLE_RERANK is true, keeping prod free of PyTorch."""
+    if not settings.ENABLE_RERANK:
+        return None
+    if settings.RERANK_PROVIDER == "local":
+        return CrossEncoderReranker(model_name=settings.RERANK_MODEL)
+    return LexicalReranker()

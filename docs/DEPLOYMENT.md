@@ -10,12 +10,13 @@ Follow these steps in order so CORS origins, WebSocket URLs, and optional demo k
 
 1. **Deploy the backend on Render**
    - Connect your GitHub repository in Render (**New + → Web Service** or **Blueprint**).
-   - Set **Root Directory** to `backend` (uses [backend/render.yaml](../backend/render.yaml) and [backend/Dockerfile](../backend/Dockerfile)).
-   - Attach a persistent disk mounted at `/app/data` (5 GB recommended) so SQLite, ChromaDB, BM25, uploads, and cached HuggingFace/Whisper models (`HF_HOME=/app/data/models/huggingface`) persist across restarts.
-   - Set secrets in Render (**Environment**):
-     - `GEMINI_API_KEY` (free tier at [aistudio.google.com](https://aistudio.google.com/)) — or `OPENAI_API_KEY` / `ANTHROPIC_API_KEY`
+   - Set **Root Directory** to `backend` (uses [backend/render.yaml](../backend/render.yaml) and [backend/Dockerfile](../backend/Dockerfile), single `--workers 1` Uvicorn process without PyTorch or `faster-whisper`, fitting within 512 MB RAM).
+   - Set secrets & slim production defaults in Render (**Environment**):
+     - `GEMINI_API_KEY` (free tier at [aistudio.google.com](https://aistudio.google.com/)) — powers LLM, embeddings (`gemini-embedding-001`), and cloud STT; or set `OPENAI_API_KEY` / `OPENAI_BASE_URL`
+     - `EMBED_PROVIDER=auto`, `STT_PROVIDER=auto`, `ENABLE_RERANK=false`
      - `APP_ACCESS_KEY` (optional shared secret if you want to lock down public demo API usage; `/health` stays open)
      - Temporary `ALLOWED_ORIGINS=http://localhost:5173`
+   - *(Note: On Render's free plan, `/app/data` SQLite/Chroma/BM25/uploads storage is ephemeral across restarts/redeploys; attach a persistent disk at `/app/data` on paid plans if you need durable document storage.)*
    - Wait for `GET /health` to return HTTP `200`.
 
 2. **Copy the backend URL**

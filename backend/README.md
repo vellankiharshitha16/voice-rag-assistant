@@ -65,6 +65,11 @@ pytest --cov=app --cov-fail-under=70
 | `APP_ACCESS_KEY` | `""` | Optional shared demo key (`X-API-Key` header / `?key=` WS query; `/health` stays open) |
 | `LLM_PROVIDER` | `gemini` | `gemini`, `openai`, `anthropic`, or `ollama` |
 | `LLM_MODEL` | `gemini-3.5-flash-lite` | Model name (Ollama fallback: `llama3.2:3b`) |
+| `EMBED_PROVIDER` | `auto` | `auto`, `gemini`, `openai`, or `local` (cloud API default, zero PyTorch) |
+| `EMBED_MODEL` | `""` | Auto-selects `gemini-embedding-001` or `text-embedding-3-small` when blank |
+| `STT_PROVIDER` | `auto` | `auto`, `gemini`, `openai`, or `local` (cloud API default, no `faster-whisper`) |
+| `STT_MODEL` | `""` | Auto-selects Gemini Flash / `whisper-1` / Groq `whisper-large-v3-turbo` when blank |
+| `ENABLE_RERANK` | `false` | Keep `false` on 512 MB hosts (hybrid RRF only); set `true` for lightweight lexical rerank |
 | `GEMINI_API_KEY` | `""` | Google AI Studio key |
 | `OPENAI_API_KEY` / `OPENAI_BASE_URL` | `""` | OpenAI or OpenAI-compatible host (e.g., Groq) |
 | `ANTHROPIC_API_KEY` | `""` | Anthropic Claude API key |
@@ -81,10 +86,9 @@ See [.env.example](.env.example) for the complete list of retrieval, chunking, a
 ## Deploy (Render)
 
 1. Push repository to GitHub.
-2. Create a Render Web Service with **Root Directory: `backend`** (uses [render.yaml](render.yaml) & [Dockerfile](Dockerfile)).
-3. Attach the persistent disk at `/app/data`.
-4. Set `GEMINI_API_KEY`, optional `APP_ACCESS_KEY`, and `ALLOWED_ORIGINS` (your Vercel URL).
-5. Health check path: `/health`. See [../docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md) for the exact step-by-step sequence.
+2. Create a Render Web Service with **Root Directory: `backend`** (uses [render.yaml](render.yaml) & [Dockerfile](Dockerfile), single `--workers 1` Uvicorn process tuned for ≤ 512 MB RAM).
+3. Set `GEMINI_API_KEY`, optional `APP_ACCESS_KEY`, `EMBED_PROVIDER=auto`, `STT_PROVIDER=auto`, `ENABLE_RERANK=false`, and `ALLOWED_ORIGINS` (your Vercel URL). *(Note: Render's free tier has ephemeral `/app/data` storage; add a paid persistent disk if uploaded docs and SQLite history must survive redeploys.)*
+4. Health check path: `/health`. See [../docs/DEPLOYMENT.md](../docs/DEPLOYMENT.md) for the exact step-by-step sequence.
 
 ---
 

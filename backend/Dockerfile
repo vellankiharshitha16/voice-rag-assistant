@@ -1,5 +1,5 @@
 # ==============================================================================
-# Stage 1: Builder - install Python dependencies into an isolated venv
+# Stage 1: Builder - install slim production Python dependencies into /opt/venv
 # ==============================================================================
 FROM python:3.11-slim AS builder
 
@@ -17,11 +17,12 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt .
-RUN pip install --upgrade pip && pip install -r requirements.txt
-RUN pip install --no-deps gTTS==2.5.4
+RUN pip install --no-cache-dir --upgrade pip \
+    && pip install --no-cache-dir -r requirements.txt \
+    && pip install --no-cache-dir --no-deps gTTS==2.5.4
 
 # ==============================================================================
-# Stage 2: Runtime - minimal image with ffmpeg, non-root user, and healthcheck
+# Stage 2: Runtime - minimal slim image (<512 MB RAM), single worker, non-root
 # ==============================================================================
 FROM python:3.11-slim AS runtime
 
@@ -33,14 +34,11 @@ ENV PYTHONDONTWRITEBYTECODE=1 \
     DATABASE_URL=sqlite:////app/data/sqlite/app.db \
     CHROMA_DIR=/app/data/chroma \
     UPLOAD_DIR=/app/data/uploads \
-    BM25_DIR=/app/data/bm25 \
-    HF_HOME=/app/data/models/huggingface \
-    TORCH_HOME=/app/data/models/torch
+    BM25_DIR=/app/data/bm25
 
 WORKDIR /app
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ffmpeg \
     curl \
     && rm -rf /var/lib/apt/lists/*
 
@@ -49,14 +47,14 @@ RUN groupadd --system appgroup && useradd --system --gid appgroup --create-home 
 COPY --from=builder /opt/venv /opt/venv
 COPY app ./app
 
-RUN mkdir -p /app/data/sqlite /app/data/chroma /app/data/uploads /app/data/bm25 /app/data/models/huggingface /app/data/models/torch \
+RUN mkdir -p /app/data/sqlite /app/data/chroma /app/data/uploads /app/data/bm25 \
     && chown -R appuser:appgroup /app
 
 USER appuser
 
 EXPOSE 8000
 
-HEALTHCHECK --interval=30s --timeout=5s --start-period=60s --retries=3 \
-    CMD curl -fsS http://127.0.0.1:${PORT}/health || exit 1
+HEALTHCHECK --interval=30s --timeout=5s --start-period=20s --retries=3 \
+    CMD curl -fsS http://127.0.0.1:${PORT:-8000}/health || exit 1
 
-CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
+CMD ["sh", "-c", "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"]

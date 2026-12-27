@@ -10,6 +10,11 @@ DEFAULT_GEMINI_MODEL = "gemini-3.5-flash-lite"
 DEFAULT_OLLAMA_MODEL = "llama3.2:3b"
 DEFAULT_OPENAI_MODEL = "gpt-4o-mini"
 DEFAULT_ANTHROPIC_MODEL = "claude-3-5-haiku-latest"
+DEFAULT_GEMINI_EMBED_MODEL = "gemini-embedding-001"
+DEFAULT_OPENAI_EMBED_MODEL = "text-embedding-3-small"
+DEFAULT_LOCAL_EMBED_MODEL = "BAAI/bge-small-en-v1.5"
+DEFAULT_OPENAI_STT_MODEL = "whisper-1"
+DEFAULT_GROQ_STT_MODEL = "whisper-large-v3-turbo"
 
 
 class Settings(BaseSettings):
@@ -46,16 +51,19 @@ class Settings(BaseSettings):
     OPENAI_BASE_URL: str = ""
     OLLAMA_URL: str = "http://localhost:11434"
 
-    # Speech settings
-    STT_MODEL: str = "base"
+    # Speech settings (cloud STT default to stay within 512 MB RAM)
+    STT_PROVIDER: Literal["auto", "gemini", "openai", "local"] = "auto"
+    STT_MODEL: str = ""
     TTS_PROVIDER: Literal["edge", "gtts", "piper"] = "edge"
     TTS_VOICE: str = "en-US-AriaNeural"
     PIPER_MODEL_PATH: Path = Path("./models/piper/en_US-lessac-medium.onnx")
     PIPER_BIN: str = "piper"
 
-    # Embeddings & retrieval settings
-    EMBED_MODEL: str = "BAAI/bge-small-en-v1.5"
+    # Embeddings & retrieval settings (API embeddings default, zero PyTorch)
+    EMBED_PROVIDER: Literal["auto", "gemini", "openai", "local"] = "auto"
+    EMBED_MODEL: str = ""
     EMBED_BATCH_SIZE: int = 32
+    RERANK_PROVIDER: Literal["auto", "local"] = "auto"
     RERANK_MODEL: str = "cross-encoder/ms-marco-MiniLM-L-6-v2"
     CHUNK_SIZE: int = 600
     CHUNK_OVERLAP: int = 80
@@ -65,7 +73,7 @@ class Settings(BaseSettings):
     SIM_THRESHOLD: float = 0.55
     RERANK_THRESHOLD: float = 0.01
     ENABLE_BM25: bool = True
-    ENABLE_RERANK: bool = True
+    ENABLE_RERANK: bool = False
     ENABLE_REWRITE: bool = True
     ENABLE_OCR: bool = False
     SKIP_MODEL_WARMUP: bool = False
@@ -97,6 +105,52 @@ class Settings(BaseSettings):
             }
             return fallbacks[self.LLM_PROVIDER]
         return model
+
+    def resolved_embed_provider(self) -> Literal["gemini", "openai", "local"]:
+        """Resolve effective embedding provider from explicit setting or configured API keys."""
+        if self.EMBED_PROVIDER != "auto":
+            return self.EMBED_PROVIDER
+        if self.GEMINI_API_KEY.strip() or self.LLM_PROVIDER == "gemini":
+            return "gemini"
+        if self.OPENAI_API_KEY.strip():
+            return "openai"
+        return "gemini"
+
+    def resolved_embed_model(self) -> str:
+        """Return configured embedding model or per-provider default."""
+        explicit = self.EMBED_MODEL.strip()
+        if explicit:
+            return explicit
+        provider = self.resolved_embed_provider()
+        if provider == "gemini":
+            return DEFAULT_GEMINI_EMBED_MODEL
+        if provider == "openai":
+            return DEFAULT_OPENAI_EMBED_MODEL
+        return DEFAULT_LOCAL_EMBED_MODEL
+
+    def resolved_stt_provider(self) -> Literal["gemini", "openai", "local"]:
+        """Resolve effective STT provider from explicit setting or configured API keys."""
+        if self.STT_PROVIDER != "auto":
+            return self.STT_PROVIDER
+        if self.GEMINI_API_KEY.strip() or self.LLM_PROVIDER == "gemini":
+            return "gemini"
+        if self.OPENAI_API_KEY.strip():
+            return "openai"
+        return "gemini"
+
+    def resolved_stt_model(self) -> str:
+        """Return configured STT model or per-provider default."""
+        explicit = self.STT_MODEL.strip()
+        if explicit:
+            return explicit
+        provider = self.resolved_stt_provider()
+        if provider == "gemini":
+            return DEFAULT_GEMINI_MODEL
+        if provider == "openai":
+            if "groq.com" in self.OPENAI_BASE_URL.lower():
+                return DEFAULT_GROQ_STT_MODEL
+            return DEFAULT_OPENAI_STT_MODEL
+        return "base"
 
     def is_api_key_configured(self) -> bool:
         """Return True if the active provider has credentials configured (or needs none)."""

@@ -1,0 +1,20 @@
+-r requirements.txt
+
+# Optional local PDF OCR fallback (requires system tesseract-ocr binary)
+pytesseract==0.3.13
+Pillow==13.0.0
+
+# Evaluation benchmarks (Phase 7)
+jiwer==4.0.0
+ragas==0.4.4
+datasets==5.2.0
+
+# Testing & code quality
+pytest==9.2.0
+pytest-cov==7.1.0
+ruff==0.17.7
+pre-commit==4.7.0
+
+# Optional offline local model evaluation (dev-only; omit in 512 MB production containers):
+# sentence-transformers==6.3.0
+# faster-whisper==1.2.1

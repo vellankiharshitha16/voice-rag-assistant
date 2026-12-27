@@ -1,41 +1,25 @@
-# Core API & configuration (Phase 0)
+# Core API & configuration
 fastapi==0.167.0
 uvicorn[standard]==0.56.0
 pydantic==2.14.4
 pydantic-settings==2.16.4
 python-multipart==0.0.34
 
-# Database (Phase 1)
+# Database
 sqlalchemy==2.1.10
 
-# Ingestion, chunking & retrieval stores (Phase 1)
+# Document parsing, chunking & retrieval (API-based embeddings, zero PyTorch)
 pymupdf==2.2
 python-docx==1.2.0
-pytesseract==0.3.13
-Pillow==13.0.0
 tiktoken==0.14.0
-sentence-transformers==6.3.0
 chromadb==1.5.9
 rank-bm25==0.2.2
 
-# LLM providers (Phases 2 & free-tier Gemini)
+# LLM, Cloud Embeddings & Cloud STT SDKs
 google-genai==3.9.0
 openai==3.66.0
 anthropic==2.20.0
-
-# Speech-to-text & Text-to-speech (Phases 4-5)
-# Note: gTTS==2.5.4 is installed separately with --no-deps to avoid click<8.2 vs huggingface-hub conflict
-faster-whisper==1.2.1
-edge-tts==7.4.2
-
-# Evaluation (Phase 7)
-jiwer==4.0.0
-ragas==0.4.4
-datasets==5.2.0
-
-# Testing & code quality
-pytest==9.2.0
-pytest-cov==7.1.0
 httpx==0.29.0
-ruff==0.17.7
-pre-commit==4.7.0
+
+# Lightweight Text-to-speech (gTTS==2.5.4 installed via --no-deps in Dockerfile/CI)
+edge-tts==7.4.2

@@ -1,6 +1,8 @@
 """Tests for Phase 2 text-only RAG (/ask), citations, threshold refusal, and persistence."""
 
+import hashlib
 import json
+import math
 import re
 from collections.abc import AsyncIterator
 from pathlib import Path
@@ -10,7 +12,8 @@ from app.llm.base import LLMMessage, LLMProvider
 from app.llm.prompts import NOT_FOUND_MESSAGE
 from app.main import create_app
 from app.models import Message
-from app.retrieval.vector_store import Embedder, SentenceTransformerEmbedder
+from app.retrieval.reranker import LexicalReranker
+from app.retrieval.vector_store import Embedder
 from fastapi.testclient import TestClient
 from sqlalchemy import select
 
@@ -181,6 +184,29 @@ def test_out_of_scope_question_skips_llm_and_returns_fallback(tmp_path: Path) ->
         assert len(stub_llm.calls) == 0
 
 
+class HashedTokenEmbedder(Embedder):
+    """Zero-dependency hashed bag-of-words + bigram embedder for offline tests."""
+
+    def __init__(self, dims: int = 512) -> None:
+        self.dims = dims
+
+    def embed_documents(self, texts: list[str]) -> list[list[float]]:
+        return [self.embed_query(text) for text in texts]
+
+    def embed_query(self, text: str) -> list[float]:
+        vec = [0.0] * self.dims
+        words = [w for w in re.findall(r"[a-z0-9]+", text.lower()) if len(w) > 2]
+        for token in words:
+            digest = hashlib.blake2b(token.encode("utf-8"), digest_size=4).digest()
+            idx = int.from_bytes(digest, "little") % self.dims
+            vec[idx] += 1.0
+        norm = math.sqrt(sum(v * v for v in vec))
+        if norm <= 0.0:
+            vec[0] = 1.0
+            return vec
+        return [v / norm for v in vec]
+
+
 def test_twenty_typed_questions_on_sample_docs(tmp_path: Path) -> None:
     """Verify 20 typed questions (16 in-scope, 4 out-of-scope) against data/sample_docs."""
     sample_dir = Path(__file__).resolve().parents[1] / "data" / "sample_docs"
@@ -189,10 +215,23 @@ def test_twenty_typed_questions_on_sample_docs(tmp_path: Path) -> None:
     assert handbook_path.exists() and arch_path.exists()
 
     stub_llm = StubLLMProvider()
-    embedder = SentenceTransformerEmbedder("BAAI/bge-small-en-v1.5")
     app = create_app(
-        settings=_make_settings(tmp_path, sim_threshold=0.55, enable_hybrid=True),
-        embedder=embedder,
+        settings=Settings(
+            APP_ENV="test",
+            DATABASE_URL=f"sqlite:///{tmp_path / 'app.db'}",
+            CHROMA_DIR=tmp_path / "chroma",
+            UPLOAD_DIR=tmp_path / "uploads",
+            BM25_DIR=tmp_path / "bm25",
+            CHUNK_SIZE=500,
+            CHUNK_OVERLAP=50,
+            RERANK_THRESHOLD=0.28,
+            ENABLE_BM25=True,
+            ENABLE_RERANK=True,
+            ENABLE_REWRITE=True,
+            SKIP_MODEL_WARMUP=True,
+        ),
+        embedder=HashedTokenEmbedder(),
+        reranker=LexicalReranker(),
         llm_provider=stub_llm,
     )
 

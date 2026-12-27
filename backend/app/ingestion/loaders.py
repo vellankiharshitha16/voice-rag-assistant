@@ -40,12 +40,14 @@ def clean_text(text: str) -> str:
 
 
 def _ocr_pdf_page(page: pymupdf.Page) -> str:
-    """Run optional OCR on a rendered PDF page when embedded text is missing."""
+    """Run optional local OCR (dev dependency: pytesseract + Pillow + tesseract-ocr binary)."""
     try:
         import pytesseract
         from PIL import Image
     except ImportError:
-        logger.warning("OCR requested, but pytesseract/Pillow is not available.")
+        logger.warning(
+            "OCR requested (ENABLE_OCR=true), but optional pytesseract/Pillow are not installed."
+        )
         return ""
 
     try:

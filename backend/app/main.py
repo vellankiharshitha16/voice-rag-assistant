@@ -27,14 +27,14 @@ from app.llm.generator import RAGGenerator, create_llm_provider
 from app.retrieval.bm25 import BM25Index
 from app.retrieval.hybrid import Retriever
 from app.retrieval.query_rewriter import QueryRewriter
-from app.retrieval.reranker import CrossEncoderReranker, Reranker
+from app.retrieval.reranker import Reranker, create_reranker
 from app.retrieval.vector_store import (
     ChromaVectorStore,
     Embedder,
-    SentenceTransformerEmbedder,
     VectorStore,
+    create_embedder,
 )
-from app.speech.stt import FasterWhisperSTT, STTProvider
+from app.speech.stt import STTProvider, create_stt_provider
 from app.speech.tts import TTSProvider, create_tts_provider
 
 logger = logging.getLogger(__name__)
@@ -92,19 +92,13 @@ def create_app(
     configure_logging(resolved_settings.LOG_LEVEL)
 
     engine, session_factory = create_engine_and_sessionmaker(resolved_settings.DATABASE_URL)
-    resolved_embedder = embedder or SentenceTransformerEmbedder(
-        model_name=resolved_settings.EMBED_MODEL,
-        batch_size=resolved_settings.EMBED_BATCH_SIZE,
-    )
+    resolved_embedder = embedder or create_embedder(resolved_settings)
     resolved_vector_store = vector_store or ChromaVectorStore(
         persist_dir=resolved_settings.CHROMA_DIR,
+        embedder=resolved_embedder,
     )
     resolved_bm25 = bm25_index or BM25Index(index_dir=resolved_settings.BM25_DIR)
-    resolved_reranker = reranker or (
-        CrossEncoderReranker(model_name=resolved_settings.RERANK_MODEL)
-        if resolved_settings.ENABLE_RERANK
-        else None
-    )
+    resolved_reranker = reranker if reranker is not None else create_reranker(resolved_settings)
     query_cache = QueryCache(
         max_size=resolved_settings.QUERY_CACHE_MAX_SIZE,
         ttl_seconds=resolved_settings.QUERY_CACHE_TTL_SECONDS,
@@ -131,7 +125,7 @@ def create_app(
         query_rewriter=query_rewriter,
         query_cache=query_cache,
     )
-    resolved_stt = stt_provider or FasterWhisperSTT(model_size=resolved_settings.STT_MODEL)
+    resolved_stt = stt_provider or create_stt_provider(resolved_settings)
     resolved_tts = tts_provider or create_tts_provider(resolved_settings)
 
     application = FastAPI(

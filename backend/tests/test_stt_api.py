@@ -2,6 +2,7 @@
 
 from pathlib import Path
 
+import pytest
 from app.config import Settings
 from app.main import create_app
 from app.retrieval.vector_store import Embedder
@@ -61,7 +62,8 @@ def _make_test_app(
 
 
 def test_transcribe_real_wav_with_faster_whisper(tmp_path: Path) -> None:
-    """Real spoken WAV fixture transcribes accurately via FasterWhisperSTT (base, int8)."""
+    """Real spoken WAV fixture transcribes accurately via optional local FasterWhisperSTT."""
+    pytest.importorskip("faster_whisper")
     wav_path = Path(__file__).parent / "fixtures" / "sample_question.wav"
     assert wav_path.exists()
 

@@ -1,4 +1,4 @@
-.PHONY: install dev dev-backend dev-frontend test lint format eval docker
+.PHONY: install install-dev dev dev-backend dev-frontend test lint format eval docker
 
 PYTHON ?= .venv/bin/python
 ifeq ($(OS),Windows_NT)
@@ -8,6 +8,11 @@ endif
 install:
 	$(PYTHON) -m pip install --upgrade pip
 	$(PYTHON) -m pip install -r backend/requirements.txt
+	$(PYTHON) -m pip install --no-deps gTTS==2.5.4
+
+install-dev:
+	$(PYTHON) -m pip install --upgrade pip
+	$(PYTHON) -m pip install -r backend/requirements-dev.txt
 	$(PYTHON) -m pip install --no-deps gTTS==2.5.4
 
 dev:

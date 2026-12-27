@@ -1,15 +1,21 @@
+# Render Blueprint for the slim API-first backend (<= 512 MB RAM).
+# NOTE (Free Tier Persistence):
+# Render's free plan does not support persistent disks, so local SQLite/ChromaDB/BM25/uploads
+# inside /app/data are EPHEMERAL and reset on container restarts or redeploys.
+# Upgrade to a paid plan and uncomment `disk:` below if you need persistent storage across deploys.
 services:
   - type: web
     name: voice-rag-backend
     runtime: docker
     dockerfilePath: ./Dockerfile
     dockerContext: .
+    dockerCommand: sh -c "uvicorn app.main:app --host 0.0.0.0 --port ${PORT:-8000} --workers 1"
     healthCheckPath: /health
-    plan: starter
-    disk:
-      name: voice-rag-data
-      mountPath: /app/data
-      sizeGB: 5
+    plan: free
+    # disk:
+    #   name: voice-rag-data
+    #   mountPath: /app/data
+    #   sizeGB: 5
     envVars:
       - key: APP_ENV
         value: production
@@ -21,14 +27,18 @@ services:
         value: /app/data/uploads
       - key: BM25_DIR
         value: /app/data/bm25
-      - key: HF_HOME
-        value: /app/data/models/huggingface
-      - key: TORCH_HOME
-        value: /app/data/models/torch
       - key: LLM_PROVIDER
         value: gemini
       - key: LLM_MODEL
         value: gemini-3.5-flash-lite
+      - key: EMBED_PROVIDER
+        value: auto
+      - key: STT_PROVIDER
+        value: auto
+      - key: ENABLE_RERANK
+        value: "false"
+      - key: TTS_PROVIDER
+        value: edge
       - key: GEMINI_API_KEY
         sync: false
       - key: OPENAI_API_KEY
@@ -37,10 +47,6 @@ services:
         sync: false
       - key: ANTHROPIC_API_KEY
         sync: false
-      - key: STT_MODEL
-        value: base
-      - key: TTS_PROVIDER
-        value: edge
       - key: ALLOWED_ORIGINS
         sync: false
       - key: APP_ACCESS_KEY
