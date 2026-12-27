@@ -119,6 +119,7 @@ voice-rag-assistant/
    python -m venv .venv
    # Windows: .venv\Scripts\activate   |   macOS/Linux: source .venv/bin/activate
    pip install -r backend/requirements.txt
+   pip install --no-deps gTTS==2.5.4
    uvicorn app.main:app --app-dir backend --reload --port 8000
    ```
 3. **Frontend setup:**
