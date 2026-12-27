@@ -1,0 +1,12 @@
+# Dependencies & build output
+node_modules/
+dist/
+.vite/
+*.tsbuildinfo
+
+# Environment
+.env*
+!.env.example
+
+# Local raw background sources
+public/backgrounds/raw/
