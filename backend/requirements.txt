@@ -24,9 +24,9 @@ openai==3.66.0
 anthropic==2.20.0
 
 # Speech-to-text & Text-to-speech (Phases 4-5)
+# Note: gTTS==2.5.4 is installed separately with --no-deps to avoid click<8.2 vs huggingface-hub conflict
 faster-whisper==1.2.1
 edge-tts==7.4.2
-gTTS==2.5.4
 
 # Evaluation (Phase 7)
 jiwer==4.0.0

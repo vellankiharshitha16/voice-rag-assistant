@@ -40,6 +40,7 @@ cd backend
 python -m venv ../.venv
 # Windows: ..\.venv\Scripts\activate   |   macOS/Linux: source ../.venv/bin/activate
 pip install -r requirements.txt
+pip install --no-deps gTTS==2.5.4
 cp .env.example .env
 # Set GEMINI_API_KEY in .env (or use LLM_PROVIDER=ollama)
 uvicorn app.main:app --reload --port 8000

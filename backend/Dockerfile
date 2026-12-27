@@ -18,6 +18,7 @@ ENV PATH="/opt/venv/bin:$PATH"
 
 COPY requirements.txt .
 RUN pip install --upgrade pip && pip install -r requirements.txt
+RUN pip install --no-deps gTTS==2.5.4
 
 # ==============================================================================
 # Stage 2: Runtime - minimal image with ffmpeg, non-root user, and healthcheck
